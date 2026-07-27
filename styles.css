@@ -1,0 +1,244 @@
+
+nav a{
+    text-decoration: none;
+    color: #000000
+}
+nav a:hover{
+    color:#000000
+}
+
+.carousel-caption {
+  position: absolute;
+  right: 15%;
+  bottom: 35%;
+  left: 15%;
+  text-align: left; 
+  font-size: 1.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  
+  
+}
+
+
+
+.carousel-caption h3 {
+  font-size: 3rem;
+  -webkit-text-stroke: 0.2px #FFC72C
+}
+
+.full-screen {
+  width: 100vw;       /* 100% of the viewport width */
+  height: 100vh;      /* 100% of the viewport height */
+  object-fit: cover;  /* Fills the screen and crops overflow without stretching */
+  display: block;     /* Removes default inline bottom spacing */
+}
+
+nav{
+  background-color: rgba(255, 255, 255, 0.2);
+  
+  /* 2. Applies the blur to whatever is BEHIND this element */
+  backdrop-filter: blur(10px);
+  
+  /* Required for backdrop-filter to work properly in Safari */
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.slide-arrows{
+  width: 150px;
+  height: 150px;
+}
+
+.info-card {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width:70%;
+    margin-top: 100px;
+}
+
+.card-item .card h5{
+    text-transform: uppercase;
+    color: #2B4C7E;
+    width:300px
+}
+
+.card{
+    background-color: #FFC72C;
+    padding: 15px;
+    border-radius: 10px;
+    width:min-content;
+}
+
+
+/*gallery*/
+.gallery-text-card{
+    background-color: #FFC72C;
+    padding-top: 10px;
+    padding-left: 50px;
+    padding-right: 100px;
+    padding-bottom: 10px;
+    width: 500px;
+    text-align: center;
+    position: relative;
+    right: -6%;
+    bottom: 50%;
+}
+
+.gallery-card{
+    width: 500px;
+    z-index: 1;  
+    position: relative;
+    
+    
+}
+
+.gallery-container{
+    padding-left: auto;
+    padding-right: auto;
+    margin-top: 0;
+    display: flex;
+    justify-content: center;
+    
+}
+
+.gallery-btn{
+    position: relative;
+    bottom:40%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    background-color: #FFC72C;
+    z-index: 2;
+    color:#2B4C7E
+}
+
+
+
+@keyframes gallery-card-animation {
+  0%   { transform: rotate(360deg); right:-50%;}
+  
+  100% {transform: rotate(0deg); right:0%;}
+}
+
+.hidden-animate-left{
+    opacity:0;
+    transition: all 1s;
+    filter: blur(5px);
+    transform: translateX(-100%);
+}
+
+.hidden-animate-right{
+    opacity:0;
+    transition: all 1s;
+    filter: blur(5px);
+    transform: translateX(100%);
+    animation: gallery-card-animation 1.5s linear;
+}
+
+.show{
+    opacity:1;
+    filter: blur(0);
+    transform: translateX(0)
+}
+
+
+@media screen and (max-width: 480px) {
+  .brand-name {
+    font-size: 1.2rem;
+  }
+  
+  .info-card {
+    padding: 15px 10px;
+    width: 95%;
+  }
+
+
+}
+
+/* 2. Tablets & Small Devices (768px and up) */
+@media screen and (max-width: 768px) {
+  .card-item {
+    flex-direction: row; /* Return to side-by-side layout */
+    justify-content: space-between;
+  }
+  .full-screen {
+    width: 100vw;       /* 100% of the viewport width */
+    height: 50vh;      /* 100% of the viewport height */
+    object-fit: cover;  /* Fills the screen and crops overflow without stretching */
+    display: block;     /* Removes default inline bottom spacing */
+  }
+
+  .carousel-caption {
+    position: absolute;
+    right: 15%;
+    bottom: 25%;
+    left: 15%;
+    text-align: left; 
+    font-size: 0.8rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5)
+  }
+  .carousel-caption h3 {
+    font-size: 1rem;
+    -webkit-text-stroke: 0.05px #FFC72C
+  }
+  .card {
+    width: min-content;
+  }
+  .slide-arrows{
+    width: 50px;
+    height: 50px;
+  }
+  .gallery-container {
+    flex-direction: row; /* Align gallery card and text side-by-side */
+    justify-content: center;
+    position: relative;
+  }
+
+  .gallery-card {
+    width: 500px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-text-card {
+    width: 500px;
+    position: relative;
+    right: -6%;
+    bottom: auto;
+    margin-top: 0;
+    padding-left: 50px;
+    padding-right: 100px;
+  }
+
+  .gallery-btn {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+
+  
+}
+
+/* 3. Laptops & Large Screens (1024px and up) */
+@media screen and (min-width: 1024px) {
+  .info-card {
+    width: 70%;
+  }
+
+  
+}
+
+/* 4. Ultra Wide Screens (1440px and up) */
+@media screen and (min-width: 1440px) {
+  .gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
