@@ -1,0 +1,23 @@
+ html{ scroll-behavior:smooth; }
+  body{ font-family:'Archivo', sans-serif; }
+ 
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(236,231,218,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(236,231,218,0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+ 
+  .plaque-tag{ clip-path: polygon(0 0, 100% 0, 94% 100%, 0% 100%); }
+ 
+  .rivet{ background: radial-gradient(circle at 35% 30%, #d9dee3, #6b7480 70%, #3f4650); }
+ 
+  .marker-num{ font-variant-numeric: tabular-nums; }
+ 
+  .fade-up{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+ 
+  @media (prefers-reduced-motion: reduce){
+    .fade-up{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
