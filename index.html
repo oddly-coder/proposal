@@ -72,7 +72,7 @@
     <button class="hero-dot w-6 h-1 rounded-full bg-paper/30 transition-colors" data-i="3" aria-label="Show background image 4"></button>
   </div>
   <div class="relative max-w-7xl mx-auto px-5 md:px-8 pb-20 pt-40 w-full">
-    <span class="inline-flex plaque-tag bg-safety text-ink font-mono font-bold text-xs tracking-widest px-3 py-1.5 mb-5 uppercase">Est. 1998 &nbsp;·&nbsp; Licensed Civil Engineers</span>
+    <span class="inline-flex plaque-tag bg-safety text-ink font-mono font-bold text-xs tracking-widest px-3 py-1.5 mb-5 uppercase">Est. 1998 &nbsp;·&nbsp; A Licensed Construction Company</span>
     <h1 class="font-display font-bold uppercase text-paper text-4xl sm:text-5xl md:text-6xl leading-[1.05] max-w-3xl">
       Foundations built to <span class="text-safety">outlast</span> the blueprint.
     </h1>
@@ -186,6 +186,38 @@
 </section>
 
 <!-- ============ PROJECTS ============ -->
+<div id="lightbox" class="fixed inset-0 z-[60] hidden">
+  <div class="absolute inset-0 bg-ink/95"></div>
+
+  <button id="lightboxClose" aria-label="Close" class="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/10 text-paper flex items-center justify-center hover:bg-safety hover:text-ink transition">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <div class="relative h-full flex flex-col items-center justify-center px-4 md:px-20">
+    <div class="relative w-full max-w-5xl">
+      <div class="relative aspect-[16/10] rounded-sm overflow-hidden bg-black">
+        <img id="lightboxImg" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <button id="lightboxPrev" aria-label="Previous project" class="absolute top-1/2 -translate-y-1/2 -left-3 md:-left-16 w-11 h-11 rounded-full bg-white/10 text-paper flex items-center justify-center hover:bg-safety hover:text-ink transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="lightboxNext" aria-label="Next project" class="absolute top-1/2 -translate-y-1/2 -right-3 md:-right-16 w-11 h-11 rounded-full bg-white/10 text-paper flex items-center justify-center hover:bg-safety hover:text-ink transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="w-full max-w-5xl mt-5 flex items-end justify-between gap-4 text-paper">
+      <div>
+        <span id="lightboxTag" class="font-mono text-[11px] uppercase tracking-wide text-safety"></span>
+        <h3 id="lightboxTitle" class="font-display font-semibold text-xl md:text-2xl uppercase mt-1"></h3>
+        <p id="lightboxMeta" class="text-paper/60 text-sm mt-1"></p>
+      </div>
+      <span id="lightboxCount" class="font-mono text-xs text-paper/50 shrink-0"></span>
+    </div>
+  </div>
+</div>
+
 <section id="projects" class="bg-paper py-24 px-5 md:px-8">
   <div class="max-w-7xl mx-auto">
     <div class="flex items-end justify-between gap-4 mb-12 fade-up">
@@ -198,55 +230,84 @@
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-      <a href="#" class="fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full">
-        <img src="./images/image2.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <button type="button" data-project="0" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image1.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
         <div class="absolute left-5 bottom-5 right-5 text-paper">
           <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Structural</span>
           <h3 class="font-display font-semibold text-xl uppercase mt-1">Riverside Overpass</h3>
           <p class="text-paper/70 text-sm mt-1">Millbrook County · 2024</p>
         </div>
-      </a>
+      </button>
 
-      <a href="#" class="fade-up group relative rounded-sm overflow-hidden aspect-[4/3]">
-        <img src="./images/image1.jpg" alt="Harborline Distribution site development project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <button type="button" data-project="1" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image2.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
         <div class="absolute left-5 bottom-5 right-5 text-paper">
           <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Site Development</span>
-          <h3 class="font-display font-semibold text-lg uppercase mt-1">Harborline Distribution Center</h3>
-          <p class="text-paper/70 text-sm mt-1">Port District · 2023</p>
+          <h3 class="font-display font-semibold text-xl uppercase mt-1">Harborline Distribution Center</h3>
+          <p class="text-paper/70 text-sm mt-1">City of Lagos · 2024</p>
         </div>
-      </a>
+      </button>
 
-      <a href="#" class="fade-up group relative rounded-sm overflow-hidden aspect-[4/3]">
-        <img src="./images/image3.jpg" alt="County Route 9 realignment road project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      
+       <button type="button" data-project="2" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image3.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
         <div class="absolute left-5 bottom-5 right-5 text-paper">
           <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Roadworks</span>
-          <h3 class="font-display font-semibold text-lg uppercase mt-1">County Route 9 Realignment</h3>
-          <p class="text-paper/70 text-sm mt-1">Ashford Township · 2023</p>
+          <h3 class="font-display font-semibold text-xl uppercase mt-1">County Route 9 Realignment</h3>
+          <p class="text-paper/70 text-sm mt-1">City of Lagos · 2023</p>
         </div>
-      </a>
+      </button>
 
-      <a href="#" class="fade-up group relative rounded-sm overflow-hidden aspect-[4/3]">
-        <img src="./images/image2.jpg" alt="Cedar Grove residential subdivision project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <button type="button" data-project="3" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image1.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
         <div class="absolute left-5 bottom-5 right-5 text-paper">
           <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Land Development</span>
-          <h3 class="font-display font-semibold text-lg uppercase mt-1">Cedar Grove Subdivision</h3>
-          <p class="text-paper/70 text-sm mt-1">Ashford Township · 2022</p>
+          <h3 class="font-display font-semibold text-xl uppercase mt-1">Cedar Grove Subdivision</h3>
+          <p class="text-paper/70 text-sm mt-1">City of Lagos · 2022</p>
         </div>
-      </a>
+      </button>
 
-      <a href="#" class="fade-up group relative rounded-sm overflow-hidden aspect-[4/3]">
-        <img src="./images/image1.jpg" alt="Municipal water treatment facility civil works" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <button type="button" data-project="4" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image2.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
         <div class="absolute left-5 bottom-5 right-5 text-paper">
           <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Municipal</span>
-          <h3 class="font-display font-semibold text-lg uppercase mt-1">Water Treatment Facility Expansion</h3>
-          <p class="text-paper/70 text-sm mt-1">City of Millbrook · 2022</p>
+          <h3 class="font-display font-semibold text-xl uppercase mt-1">Water Treatment Facility Expansion</h3>
+          <p class="text-paper/70 text-sm mt-1">City of Lagos · 2022</p>
         </div>
-      </a>
+      </button>
+
+      <button type="button" data-project="5" class="project-trigger fade-up group relative rounded-sm overflow-hidden aspect-[4/5] md:row-span-2 md:aspect-auto md:h-full text-left w-full">
+        <img src="./images/image3.jpg" alt="Riverside Overpass structural project" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+        <div class="absolute inset-0 flex items-center justify-center bg-ink/0 group-hover:bg-ink/30 transition">
+          <svg class="w-9 h-9 text-paper opacity-0 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </div>
+        <div class="absolute left-5 bottom-5 right-5 text-paper">
+          <span class="font-mono text-[11px] uppercase tracking-wide text-safety">Municipal</span>
+          <h3 class="font-display font-semibold text-xl uppercase mt-1">Water Treatment Facility Expansion</h3>
+          <p class="text-paper/70 text-sm mt-1">City of Lagos · 2022</p>
+        </div>
+      </button>
 
     </div>
   </div>
